@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 List createList() {
-    List list = {5};
+    List list = {0};
     return list;
 }
 
@@ -27,12 +27,14 @@ void printList(List *list) {
     printf("]\n");
 }
 
-void replaceAt(List *list, int index, char c) {
-    if (index<0 || index>list->count) {
+bool replaceAt(List *list, int index, char c) {
+    if (index<0 || index>=list->count) {
         printf("\nIndex out of bounds\n");
+        return false;
     }
 
     list->entry[index] = c;
+    return true;
 }
 
 char retriveAt(List *list, int index) {
@@ -44,13 +46,19 @@ char retriveAt(List *list, int index) {
 }
 
 bool insertAt(List *list, int index, char c) {
+
+    if (isFull(list)) {
+        printf("\nList is full\n");
+        return false;
+    }
+
     if (index<0 || index>list->count) {
         printf("\nIndex out of bounds\n");
         return false;
     }
 
-    for (int i=index; i>index; i--) {
-        list->entry[i] = list->entry[i--];
+    for (int i=list->count; i>index; i--) {
+        list->entry[i] = list->entry[i-1];
     }
     list->entry[index] = c;
     list->count++;
@@ -79,7 +87,7 @@ bool getAt(List *list, int index, char *holding_variable) {
 }
 
 bool deleteAt(List *list, int index, char *c) {
-    if (index<0 || index>list->count) {
+    if (index<0 || index>=list->count) {
         printf("\nIndex out of bounds\n");
         return false;
     }
@@ -90,6 +98,7 @@ bool deleteAt(List *list, int index, char *c) {
     }
 
     list->count--;
+    return true;
 
 }
 

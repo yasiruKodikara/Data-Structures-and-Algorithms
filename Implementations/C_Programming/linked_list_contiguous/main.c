@@ -34,6 +34,7 @@ int main(void) {
     deleteAt(&list_1, 3, &holding_variable);
 
     printList(&list_1);
+    printf("\n %c", holding_variable);
 
 
 

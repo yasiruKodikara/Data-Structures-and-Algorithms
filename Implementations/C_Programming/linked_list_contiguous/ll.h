@@ -13,7 +13,7 @@ bool isEmpty(List *);
 bool isFull(List *);
 int listSize(List *);
 void printList(List *);
-void replaceAt(List *, int, char);
+bool replaceAt(List *, int, char);
 char retriveAt(List *, int);
 bool insertAt(List *, int, char);
 bool insertLast(List *, char);

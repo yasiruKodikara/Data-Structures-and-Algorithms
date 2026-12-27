@@ -38,8 +38,9 @@ bool replaceAt(List *list, int index, char c) {
 }
 
 char retriveAt(List *list, int index) {
-    if (index<0 || index>list->count) {
+    if (index<0 || index>=list->count) {
         printf("\nIndex out of bounds\n");
+        return '0/';
     }
 
     return list->entry[index];
@@ -75,9 +76,9 @@ bool insertLast(List *list, char c) {
     return true;
 }
 
-extern char holding_variable;
+
 bool getAt(List *list, int index, char *holding_variable) {
-    if (index<0 || index>list->count) {
+    if (index<0 || index>=list->count) {
         printf("\nIndex out of bounds\n");
         return false;
     }

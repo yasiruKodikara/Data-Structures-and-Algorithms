@@ -1,21 +1,18 @@
 #include <stdbool.h>
-#define MAX 5
+#include<stdio.h>
 
+typedef struct node *NODE;
+typedef struct node {
+    char data;
+    NODE next;
+}QueueNode;
 
 typedef struct {
+    NODE front;
+    NODE rear;
     int count;
-    int front;
-    int rear;
-    char items[MAX];
 }Queue;
 
 
 void createQueue(Queue *);
-// Queue createQueue(void);
 bool isEmpty(Queue *);
-bool isFull(Queue *);
-int queueSize(Queue *);
-bool enqueue(Queue *,char);
-bool serve(Queue *, char *);
-
-void traverse(Queue *);
